@@ -133,6 +133,11 @@ jobs:
           path: /usr/local/lib/android/sdk/ndk/${{ env.NDK_VERSION }}
           key: ${{ steps.ndk.outputs.cache-primary-key }}
 
+      # Uploading through a zip or the web UI drops the executable bit.
+      - name: Make gradlew executable
+        working-directory: YMusicV4
+        run: chmod +x gradlew
+
       - name: Assemble debug APKs
         working-directory: YMusicV4
         run: ./gradlew :androidApp:assembleDebug
